@@ -2,6 +2,8 @@
 
 **Who is using all the connections?**
 
+![Terminal output of pg_connection_cause on PostgreSQL 18: six idle web sessions that no timeout closes and an idle-in-transaction import session, grouped by role and application, and the terminate command with what the client loses.](https://github.com/apjapj/pg_incident_watch/raw/main/images/pg_connection_cause.png)
+
 Part of the pg_incident_watch family. Pure SQL, PostgreSQL 14 and later, no restart, no
 `shared_preload_libraries`.
 
