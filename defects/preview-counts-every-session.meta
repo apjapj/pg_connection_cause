@@ -1,0 +1,6 @@
+id=preview-counts-every-session
+class=contract
+found=2026-12-29 timeout preview
+fixed=0.1.0
+test=test/07_timeout_preview.sql
+detail=Only sessions idle at least the proposed value are counted.

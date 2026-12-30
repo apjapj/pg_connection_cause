@@ -1,0 +1,11 @@
+--- a/pg_connection_cause--0.1.0.sql
++++ b/pg_connection_cause--0.1.0.sql
+@@ -851,7 +851,7 @@
+      AND has_function_privilege(to_regprocedure(format('%I.lock_tree_roots()', v_schema)), 'EXECUTE') THEN
+     BEGIN
+       EXECUTE format('SELECT r.blocked_sessions, r.longest_wait FROM %I.lock_tree_roots() r
+-                       WHERE r.root_pid = $1 AND r.root_pid <> 0', v_schema)
++                       WHERE $1 IS NOT NULL AND r.root_pid <> 0 LIMIT 1', v_schema)
+         INTO v_blocked, v_wait USING p_pid;
+       IF v_blocked IS NOT NULL THEN
+         v_blocks := format('; pg_lock_tree %s names this session as a root blocker: %s session%s queued behind it, longest wait %s',

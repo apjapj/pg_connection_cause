@@ -1,0 +1,11 @@
+--- a/pg_connection_cause--0.1.0.sql
++++ b/pg_connection_cause--0.1.0.sql
+@@ -869,7 +869,7 @@
+        AND has_function_privilege(to_regprocedure(format('%I.bloat_cause_holder(interval, bigint)', v_schema)), 'EXECUTE') THEN
+       BEGIN
+         EXECUTE format('SELECT EXISTS (SELECT 1 FROM %I.bloat_cause_holder(interval ''0'', 1000::bigint) h
+-                                        WHERE h.kind = ''session'' AND h.pid = $1)', v_schema)
++                                        WHERE h.kind = ''session'' AND $1 IS NOT NULL)', v_schema)
+           INTO v_holder USING p_pid;
+         IF v_holder THEN
+           v_vacuum := format('; pg_bloat_cause %s names this session as holding back vacuum, so ending it also lets vacuum clean up', v_version);

@@ -1,0 +1,11 @@
+--- a/pg_connection_cause--0.1.0.sql
++++ b/pg_connection_cause--0.1.0.sql
+@@ -154,7 +154,7 @@
+               WHEN sv.name IS NOT NULL THEN 'server'
+          END AS source,
+          CASE WHEN rd.value IS NOT NULL OR ro.value IS NOT NULL OR db.value IS NOT NULL
+-              THEN coalesce(rd.value, ro.value, db.value)
++              THEN coalesce(ro.value, rd.value, db.value)
+               WHEN NOT sv.hidden THEN sv.reset_val
+          END AS timeout_value
+     FROM ranked r

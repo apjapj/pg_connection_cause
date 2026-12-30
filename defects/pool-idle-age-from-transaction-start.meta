@@ -1,0 +1,6 @@
+id=pool-idle-age-from-transaction-start
+class=regression
+found=2026-12-28 0.1.0 release preparation
+fixed=0.1.0
+test=test/05_release_context.sql
+detail=Pool idle ages use the clock, not the caller's transaction start, so a session idle since after the caller's BEGIN is not negative.

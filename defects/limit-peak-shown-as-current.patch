@@ -1,0 +1,10 @@
+--- a/pg_connection_cause--0.1.0.sql
++++ b/pg_connection_cause--0.1.0.sql
+@@ -558,7 +558,6 @@
+     RETURN QUERY EXECUTE format(
+       'SELECT f.object, f.current_value,
+               CASE WHEN f.current_value IS NULL THEN NULL::text
+-                   WHEN f.state = ''peak'' THEN ''peak''::text
+                    ELSE ''current''::text END,
+               f.limit_value,
+               CASE WHEN f.current_value IS NOT NULL AND f.limit_value IS NOT NULL

@@ -1,0 +1,6 @@
+id=preview-role-setting-ignored
+class=contract
+found=2026-12-29 timeout preview
+fixed=0.1.0
+test=test/07_timeout_preview.sql
+detail=A role or database setting wins over a server-wide timeout; the preview must not say the server value reaches that group.

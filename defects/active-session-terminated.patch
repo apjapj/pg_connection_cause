@@ -1,0 +1,11 @@
+--- a/pg_connection_cause--0.1.0.sql
++++ b/pg_connection_cause--0.1.0.sql
+@@ -823,7 +823,7 @@
+ 
+   IF a.state = 'active' THEN
+     RETURN QUERY SELECT p_pid, 'cancel'::text,
+-                        format('SELECT pg_cancel_backend(%s);', p_pid),
++                        format('SELECT pg_terminate_backend(%s);', p_pid),
+                         a.state, clock_timestamp() - a.state_change, 'state'::text,
+                         'cancels the current statement; the transaction may remain open'::text,
+                         'the client sees a cancellation error'::text,

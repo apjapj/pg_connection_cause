@@ -1,0 +1,6 @@
+id=limit-peak-shown-as-current
+class=contract
+found=2026-12-28 pg_limit_runway 0.8.0 compatibility review
+fixed=0.1.0
+test=test/06_siblings.sql
+detail=A pg_limit_runway connection row in state 'peak' carries the sampled peak, and the headroom reader marks it as a peak rather than the count now.

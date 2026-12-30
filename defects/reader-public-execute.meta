@@ -1,0 +1,6 @@
+id=reader-public-execute
+class=contract
+found=2026-12-28 0.1.0 release preparation
+fixed=0.1.0
+test=test/00_install.sql
+detail=No extension function is executable by PUBLIC.

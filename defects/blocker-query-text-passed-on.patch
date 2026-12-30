@@ -1,0 +1,13 @@
+--- a/pg_connection_cause--0.1.0.sql
++++ b/pg_connection_cause--0.1.0.sql
+@@ -659,8 +659,8 @@
+               CASE WHEN r.root_pid = 0
+                    THEN format(''a prepared transaction blocks %%s session%%s; it holds no connection, see pg_prepared_xacts'',
+                                r.blocked_sessions, CASE WHEN r.blocked_sessions = 1 THEN '''' ELSE ''s'' END)
+-                   ELSE format(''pid %%s blocks %%s session%%s'', r.root_pid, r.blocked_sessions,
+-                               CASE WHEN r.blocked_sessions = 1 THEN '''' ELSE ''s'' END)
++                   ELSE format(''pid %%s blocks %%s session%%s: %%s'', r.root_pid, r.blocked_sessions,
++                               CASE WHEN r.blocked_sessions = 1 THEN '''' ELSE ''s'' END, r.query)
+               END
+          FROM %I.lock_tree_roots() r
+         ORDER BY r.blocked_sessions DESC, r.root_pid', v_schema)

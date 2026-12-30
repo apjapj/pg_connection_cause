@@ -1,0 +1,11 @@
+--- a/pg_connection_cause--0.1.0.sql
++++ b/pg_connection_cause--0.1.0.sql
+@@ -378,7 +378,7 @@
+            NULL::interval, NULL::interval, 'not established'::text,
+            format('%s pg_stat_activity rows are hidden from this role and may belong to this group; they include background processes; grant pg_read_all_stats to see them', h.n)
+       FROM hidden h
+-     WHERE h.n > 0
++     WHERE false
+   ) r
+  ORDER BY r.ord, r.backend_start NULLS LAST, r.pid;
+ $fn$;

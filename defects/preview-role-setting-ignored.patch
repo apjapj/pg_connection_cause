@@ -1,0 +1,11 @@
+--- a/pg_connection_cause--0.1.0.sql
++++ b/pg_connection_cause--0.1.0.sql
+@@ -1046,7 +1046,7 @@
+        (SELECT max(s.idle_for) FROM sessions s
+          WHERE s.role_name = g.role_name AND s.database_name = g.database_name
+            AND s.application_name = g.application_name AND s.state = g.state),
+-       CASE g.release_timeout_source
++       CASE 'server'
+          WHEN 'server' THEN 'yes'
+          WHEN 'not established' THEN 'not established'
+          ELSE format('no: the %s setting wins over a server value', g.release_timeout_source)

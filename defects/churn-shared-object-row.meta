@@ -1,0 +1,6 @@
+id=churn-shared-object-row
+class=regression
+found=2026-12-28 0.1.0 release preparation
+fixed=0.1.0
+test=test/05_release_context.sql
+detail=The churn reader leaves out the pg_stat_database row for shared objects, which has no database.

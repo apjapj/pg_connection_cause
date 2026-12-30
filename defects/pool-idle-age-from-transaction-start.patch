@@ -1,0 +1,11 @@
+--- a/pg_connection_cause--0.1.0.sql
++++ b/pg_connection_cause--0.1.0.sql
+@@ -403,7 +403,7 @@
+          count(*) FILTER (WHERE state = 'idle')::bigint AS idle,
+          count(*) FILTER (WHERE state LIKE 'idle in transaction%')::bigint AS idle_in_transaction,
+          count(*) FILTER (WHERE state = 'idle'
+-                            AND clock_timestamp() - coalesce(state_change, backend_start)
++                            AND now() - coalesce(state_change, backend_start)
+                                 >= coalesce(p_idle_over, interval '0'))::bigint AS idle_over,
+          max(clock_timestamp() - coalesce(state_change, backend_start)) FILTER (WHERE state = 'idle') AS longest_idle
+     FROM visible

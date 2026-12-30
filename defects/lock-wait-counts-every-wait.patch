@@ -1,0 +1,11 @@
+--- a/pg_connection_cause--0.1.0.sql
++++ b/pg_connection_cause--0.1.0.sql
+@@ -85,7 +85,7 @@
+          END AS oldest_xact_age,
+          (array_agg(a.pid ORDER BY a.backend_start))[1] AS oldest_pid,
+          min(a.backend_start) AS oldest_started,
+-         count(*) FILTER (WHERE a.state = 'active' AND a.wait_event_type = 'Lock')::bigint AS lock_waiting,
++         count(*) FILTER (WHERE a.state = 'active' AND a.wait_event_type IS NOT NULL)::bigint AS lock_waiting,
+          count(*) FILTER (WHERE a.state = 'active' AND a.wait_event_type IS NOT NULL
+                                 AND a.wait_event_type <> 'Lock')::bigint AS other_waiting,
+          CASE a.state
