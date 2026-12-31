@@ -6,6 +6,16 @@ mode=${PGREG_MODE:-runner}
 cc=${PGREG_CONTAINER:-}
 case "$phase" in
 setup)
+    # Host mode: ci/job.sh copied only the default version script. The upgrade check needs the 0.1.0
+    # script (in previous/) and the update script too. The runner and container jobs run make
+    # install, which places them (DATA in the Makefile).
+    if [ "$mode" = host ]; then
+        extdir="$(docker exec "$cc" pg_config --sharedir)/extension"
+        for f in pg_connection_cause--*.sql previous/pg_connection_cause--*.sql; do
+            [ -f "$f" ] || continue
+            docker cp "$f" "$cc:$extdir/${f##*/}" >/dev/null || exit 1
+        done
+    fi
     # The test-only sibling fixtures must be in the server's extension directory. In CI the runner
     # and container jobs run make install first, which installs them (see the Makefile). Copy a
     # sibling only when no control file of that name is there, so a real sibling (a family run) is

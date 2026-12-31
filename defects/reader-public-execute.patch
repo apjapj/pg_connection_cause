@@ -1,6 +1,6 @@
---- a/pg_connection_cause--0.1.0.sql
-+++ b/pg_connection_cause--0.1.0.sql
-@@ -913,7 +913,6 @@
+--- a/pg_connection_cause--0.2.0.sql
++++ b/pg_connection_cause--0.2.0.sql
+@@ -1117,7 +1117,6 @@
  REVOKE EXECUTE ON FUNCTION @extschema@.connection_cause_text() FROM PUBLIC;
  REVOKE EXECUTE ON FUNCTION @extschema@.connection_cause_sessions(name, name, text, text) FROM PUBLIC;
  REVOKE EXECUTE ON FUNCTION @extschema@.connection_cause_command(integer, interval, interval) FROM PUBLIC;

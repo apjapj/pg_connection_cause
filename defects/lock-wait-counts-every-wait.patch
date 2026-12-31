@@ -1,6 +1,6 @@
---- a/pg_connection_cause--0.1.0.sql
-+++ b/pg_connection_cause--0.1.0.sql
-@@ -85,7 +85,7 @@
+--- a/pg_connection_cause--0.2.0.sql
++++ b/pg_connection_cause--0.2.0.sql
+@@ -89,7 +89,7 @@
           END AS oldest_xact_age,
           (array_agg(a.pid ORDER BY a.backend_start))[1] AS oldest_pid,
           min(a.backend_start) AS oldest_started,

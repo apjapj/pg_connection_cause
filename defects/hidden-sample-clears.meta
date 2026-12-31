@@ -1,0 +1,6 @@
+id=hidden-sample-clears
+class=detect
+found=2026-12-31 0.2.0 build
+fixed=0.2.0
+test=test/08_history_alerts.sql
+detail=A sample with unattributed rows clears no alert.

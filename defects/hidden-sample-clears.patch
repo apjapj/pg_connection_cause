@@ -1,0 +1,11 @@
+--- a/pg_connection_cause--0.2.0.sql
++++ b/pg_connection_cause--0.2.0.sql
+@@ -1603,7 +1603,7 @@
+     END IF;
+     -- A sample that could not attribute every row may have hidden this holder's sessions: it clears
+     -- nothing.
+-    IF v_last.unattributed_rows > 0 THEN
++    IF false THEN
+         RETURN 0;
+     END IF;
+ 

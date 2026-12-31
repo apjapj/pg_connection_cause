@@ -25,6 +25,9 @@ BEGIN
                      AND state = 'active'
               );
         PERFORM pg_sleep(0.1);
+        -- pg_stat_activity is read once per transaction and this block is one transaction:
+        -- without a fresh snapshot the loop keeps seeing the session as it was at the first look.
+        PERFORM pg_stat_clear_snapshot();
     END LOOP;
 
     IF dblink_is_busy('cc_d_active') <> 1 OR NOT EXISTS (

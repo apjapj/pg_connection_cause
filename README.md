@@ -20,7 +20,9 @@ application and state, and says what keeps each group alive and what it would co
 | `connection_cause_pools(idle_over)` | per application, how many sessions work against how many sit idle, and how many have been idle for at least `idle_over` (10 minutes by default): a pool larger than its work, or a leak |
 | `connection_cause_timeout_preview(idle, idle_in_transaction)` | if `idle_session_timeout` or `idle_in_transaction_session_timeout` were set to these values: per idle group, how many sessions have already been idle that long, and whether a server-wide value reaches the group or a role or database setting wins. Nothing is set. A changed value does not end a session that is already idle; it ends it only after its next command (measured on PostgreSQL 14 and 19) |
 | `connection_cause_churn()` | per database, sessions abandoned by the client, ended on a fatal error or killed, since the statistics were reset: clients that vanish without closing their connection |
-| `connection_cause_command(pid)` | the least destructive release command for one session, with its cost and what the client loses; printed, never run |
+| `connection_cause_command(pid)` | the least destructive release command for one session, with its cost and what the client loses; printed, never run. It gives the command only when the server would let the caller run it: its own sessions, a role it inherits, or `pg_signal_backend` for any non-superuser session |
+| `connection_cause_at(moment)` | (0.2.0, from the sampled history) who held the slots at a past moment, such as 03:10 last night, from the nearest earlier sample |
+| `connection_cause_trend(window)` | (0.2.0) each holder's peak across the window, when it was, and its share of the server limit |
 
 Rows that cannot be classified are reported once with a separate `unattributed_rows` count; they are
 never silently dropped. Each row carries a certainty (`measured`, `derived` or `not established`) and
@@ -84,8 +86,15 @@ reader says `not installed`, `not supported` or `not established` instead of a v
 `pg_limit_runway` owns the connection limit, headroom and the projection to exhaustion; this tool
 shows its finding beside the cause and does not compute its own.
 
-v0.1 has no sampler, history table, pruner or notifier: storing role and application names over time
-needs a privacy and retention decision first. The design is in [docs/design.md](docs/design.md).
+## History and alerts (0.2.0)
+
+`connection_cause_sample()`, run from cron every minute on the primary, records the session count per
+role, database, application and state: names and counts only, no pid, query text or client address,
+in tables closed to PUBLIC. `connection_cause_prune()` keeps 7 days by default; nothing prunes by
+itself. `connection_cause_notify()` sends a family alert on the `connection_cause` channel when one
+holder takes a quarter of the server limit, and again at a half, three quarters and 90 percent;
+`connection_cause_notify_resolved()` clears it. What alerts, what does not, and the payloads are in
+[docs/alerting.md](docs/alerting.md). The design is in [docs/design.md](docs/design.md).
 
 ## Install
 

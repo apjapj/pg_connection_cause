@@ -4,7 +4,8 @@
 
 | Version | Supported | Why |
 |---|---|---|
-| 0.1.0 | **yes** | the current tree; the tag decision is still pending |
+| 0.2.0 | **yes** | the current release; adds sampled history and the holder alert, and gives a role the command for its own sessions; every function pins `search_path` |
+| 0.1.0 | yes, by updating | the first release; update with `ALTER EXTENSION pg_connection_cause UPDATE` |
 
 Fixes are made on `main` and released as a new version. Released tags are not edited.
 

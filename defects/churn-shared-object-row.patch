@@ -1,6 +1,6 @@
---- a/pg_connection_cause--0.1.0.sql
-+++ b/pg_connection_cause--0.1.0.sql
-@@ -485,7 +485,6 @@
+--- a/pg_connection_cause--0.2.0.sql
++++ b/pg_connection_cause--0.2.0.sql
+@@ -514,7 +514,6 @@
           'which client or application went away is not recorded by the server.'::text
         ], NULL::text)
    FROM pg_catalog.pg_stat_database d

@@ -1,7 +1,8 @@
 # pg_connection_cause: design note
 
-**Status: approved on 2026-10-24; v0.1 Diagnose and Act implemented on 2026-11-04; unreleased.**
-**v0.1 is Diagnose and Act only. Detect and Review are deferred to v0.2.**
+**Status: approved on 2026-10-24; v0.1 Diagnose and Act released 2026-12-29 (0.1.0).**
+**0.2.0 adds Detect and Review (built 2026-12-31; see "0.2.0: Detect and Review" below) and fixes the
+Act permission check.**
 
 ## The question
 
@@ -373,6 +374,32 @@ v0.2
    About 2 days; it needs the privacy decision first.
 7. Slots used by replication and background workers, read from pg_lag_cause where it is installed.
    About half a day.
+
+## 0.2.0: Detect and Review (built 2026-12-31)
+
+The privacy and retention decision above, as taken for 0.2.0 (the first-release review's plan,
+agreed by the maintainer with the feature on 2026-12-31):
+
+- role, database and application are stored as names; an OID would resolve to the same name;
+- counts per state and the oldest ages only: no pid, query text, parameter, client address, host or
+  credential;
+- the snapshot, history and alert tables are closed to PUBLIC, with a grant test;
+- retention 7 days by default through `connection_cause_prune()`, which the operator schedules; the
+  extension prunes nothing by itself; deleted rows remain in backups, WAL and replicas.
+
+Review is `connection_cause_at(moment, max_gap)` and `connection_cause_trend(window)`. Detect is one
+alert, `holder piling up`, per holder (role, database, application, all states together), on share
+rungs of the server limit: 25 percent with at least 5 sessions, then 50, 75, 90; clear under 12.5
+percent. It does not repeat `pg_limit_runway`'s limit, headroom or projected date. Rules and payloads
+are in `docs/alerting.md`. Item 7 (slots used by replication and background workers) is not in 0.2.0.
+
+**The Act permission fix.** 0.1.0 printed a command only for a superuser or a member of
+`pg_signal_backend`. The server's rule (signalfuncs.c, `pg_signal_backend()`, read on the 14 to 19
+branches) is: a superuser's session, or one with no role, only a superuser may signal; any other
+session the current role may signal when it has the privileges of the session's role or of
+`pg_signal_backend`, both checked with `has_privs_of_role`. PostgreSQL 18 adds
+`pg_signal_autovacuum_worker`, which does not concern client sessions. 0.2.0 checks exactly that,
+with `pg_has_role(..., 'USAGE')`, and `test/04_command.sql` has the server confirm both answers.
 
 ## What was checked while writing this
 
