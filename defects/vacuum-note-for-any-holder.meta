@@ -1,0 +1,6 @@
+id=vacuum-note-for-any-holder
+class=regression
+found=2026-12-28 0.1.0 release preparation
+fixed=0.1.0
+test=test/06_siblings.sql
+detail=The vacuum note is added only when pg_bloat_cause names this pid.

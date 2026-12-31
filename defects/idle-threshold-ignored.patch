@@ -1,0 +1,11 @@
+--- a/pg_connection_cause--0.2.0.sql
++++ b/pg_connection_cause--0.2.0.sql
+@@ -922,7 +922,7 @@
+   IF a.state = 'idle' THEN
+     v_age := clock_timestamp() - coalesce(a.state_change, a.backend_start);
+     v_basis := 'state';
+-    IF v_age < coalesce(p_min_idle, interval '0') THEN
++    IF false THEN
+       RETURN QUERY SELECT p_pid, 'none'::text, NULL::text, a.state,
+                           v_age, v_basis, 'nothing is run'::text,
+                           'no client change'::text, 'measured'::text,

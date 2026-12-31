@@ -1,0 +1,6 @@
+id=alert-escalates-every-sample
+class=detect
+found=2026-12-31 0.2.0 build
+fixed=0.2.0
+test=test/08_history_alerts.sql
+detail=An alert escalates only when the holder reaches a higher rung than at the last notification.

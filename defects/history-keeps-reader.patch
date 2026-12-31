@@ -1,0 +1,12 @@
+--- a/pg_connection_cause--0.2.0.sql
++++ b/pg_connection_cause--0.2.0.sql
+@@ -1238,8 +1238,7 @@
+            CASE WHEN r.state LIKE 'idle in transaction%'
+                 THEN v_at - min(coalesce(r.xact_start, r.backend_start)) END
+       FROM pg_catalog.pg_stat_activity r
+-     WHERE r.pid <> pg_catalog.pg_backend_pid()
+-       AND r.backend_type = 'client backend'
++     WHERE r.backend_type = 'client backend'
+        AND r.usename IS NOT NULL AND r.datname IS NOT NULL AND r.state IS NOT NULL
+      GROUP BY r.usename, r.datname, coalesce(nullif(r.application_name, ''), 'no application_name'), r.state;
+     GET DIAGNOSTICS v_groups = ROW_COUNT;

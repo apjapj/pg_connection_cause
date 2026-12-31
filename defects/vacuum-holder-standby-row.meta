@@ -1,0 +1,6 @@
+id=vacuum-holder-standby-row
+class=regression
+found=2026-12-28 0.1.0 release preparation
+fixed=0.1.0
+test=test/06_siblings.sql
+detail=Only session holders are returned; a standby slot holder has no pid to act on.

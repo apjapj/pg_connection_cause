@@ -1,0 +1,6 @@
+id=lock-wait-counts-every-wait
+class=regression
+found=2026-12-28 0.1.0 release preparation
+fixed=0.1.0
+test=test/05_release_context.sql
+detail=Only a heavyweight-lock wait counts as lock_waiting; a timer or I/O wait is another event.

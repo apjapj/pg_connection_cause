@@ -1,0 +1,6 @@
+id=active-session-terminated
+class=contract
+found=2026-12-28 0.1.0 release preparation
+fixed=0.1.0
+test=test/04_command.sql
+detail=An active session gets pg_cancel_backend, never pg_terminate_backend.

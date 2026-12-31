@@ -1,0 +1,6 @@
+id=hidden-sessions-silent-empty
+class=regression
+found=2026-12-28 release audit CC-1
+fixed=0.1.0
+test=test/01_connection_cause.sql
+detail=A role without pg_read_all_stats that asks the session reader for a group gets a not-established row counting the hidden sessions, never an empty answer that reads as no sessions.

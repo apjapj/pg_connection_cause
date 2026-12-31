@@ -1,0 +1,5 @@
+# Test-only sibling fixture for pg_connection_cause.
+comment = 'Test-only pg_limit_runway surface for the pg_connection_cause suite'
+default_version = '0.7.3'
+relocatable = false
+trusted = false

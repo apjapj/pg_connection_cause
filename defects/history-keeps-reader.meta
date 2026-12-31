@@ -1,0 +1,6 @@
+id=history-keeps-reader
+class=review
+found=2026-12-31 0.2.0 build
+fixed=0.2.0
+test=test/08_history_alerts.sql
+detail=The sampling session is not counted as a holder.

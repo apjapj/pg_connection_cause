@@ -1,0 +1,6 @@
+id=root-blocker-note-for-any-session
+class=regression
+found=2026-12-28 pg_lock_tree link review
+fixed=0.1.0
+test=test/06_siblings.sql
+detail=The root-blocker note in the Act command is added only when pg_lock_tree names this pid as a root.

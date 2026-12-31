@@ -1,0 +1,6 @@
+id=timeout-role-wins-over-role-in-database
+class=regression
+found=2026-12-28 0.1.0 release preparation
+fixed=0.1.0
+test=test/05_release_context.sql
+detail=A setting for the role in one database wins over the role-wide setting, as the server applies it.

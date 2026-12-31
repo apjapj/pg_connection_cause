@@ -1,0 +1,10 @@
+--- a/pg_connection_cause--0.2.0.sql
++++ b/pg_connection_cause--0.2.0.sql
+@@ -514,7 +514,6 @@
+          'which client or application went away is not recorded by the server.'::text
+        ], NULL::text)
+   FROM pg_catalog.pg_stat_database d
+- WHERE d.datname IS NOT NULL
+  ORDER BY d.sessions_abandoned DESC, d.sessions_killed DESC, d.sessions_fatal DESC, d.datname;
+ $fn$;
+ 

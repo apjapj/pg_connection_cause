@@ -1,0 +1,11 @@
+--- a/pg_connection_cause--0.2.0.sql
++++ b/pg_connection_cause--0.2.0.sql
+@@ -1062,7 +1062,7 @@
+        (SELECT count(*) FROM sessions s
+          WHERE s.role_name = g.role_name AND s.database_name = g.database_name
+            AND s.application_name = g.application_name AND s.state = g.state
+-           AND s.idle_for >= pr.value)::bigint,
++           )::bigint,
+        (SELECT max(s.idle_for) FROM sessions s
+          WHERE s.role_name = g.role_name AND s.database_name = g.database_name
+            AND s.application_name = g.application_name AND s.state = g.state),

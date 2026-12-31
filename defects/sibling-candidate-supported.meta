@@ -1,0 +1,6 @@
+id=sibling-candidate-supported
+class=regression
+found=2026-12-28 0.1.0 release preparation
+fixed=0.1.0
+test=test/06_siblings.sql
+detail=A release candidate of the minimum sibling version is not supported.

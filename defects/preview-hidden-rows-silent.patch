@@ -1,0 +1,11 @@
+--- a/pg_connection_cause--0.2.0.sql
++++ b/pg_connection_cause--0.2.0.sql
+@@ -1102,7 +1102,7 @@
+        NULL::text, 'not established'::text,
+        format('%s pg_stat_activity rows are hidden from this role and are not previewed; they include background processes; grant pg_read_all_stats to see the sessions of other roles.', h.n)
+   FROM hidden h
+- WHERE h.n > 0
++ WHERE h.n < 0
+    AND (coalesce(p_idle_session_timeout, interval '0') > interval '0'
+         OR coalesce(p_idle_in_transaction_timeout, interval '0') > interval '0')
+  ORDER BY 1 NULLS LAST, 2 NULLS LAST, 3 NULLS LAST, 4;
