@@ -39,7 +39,7 @@ This is a convenience pair, not a managed-service script route. The generated ro
 
 ## Grants matrix
 
-**v0.1.0 is the Diagnose and Act release.** The matrix below is the installed grant shape.
+**0.2.0 adds Detect and Review.** The matrix below is the installed grant shape.
 
 | Object | Grant | Why | Without it |
 |---|---|---|---|
@@ -55,11 +55,17 @@ This is a convenience pair, not a managed-service script route. The generated ro
 | `connection_cause_blockers()` | `EXECUTE` to the monitoring role, and `EXECUTE` on `lock_tree_roots()` | the root blockers from `pg_lock_tree` | refused; without the sibling grant the reader says not established |
 | `connection_cause_vacuum_holders()` | `EXECUTE` to the monitoring role, and `EXECUTE` on `bloat_cause_holder()` | the vacuum holders from `pg_bloat_cause` | refused; without the sibling grant the reader says not established |
 | `connection_cause_command()` | `EXECUTE` to the monitoring role | prints the release command | refused |
-| `pg_signal_backend` | the operator who pastes the command | allows cancel or terminate | the printed command is refused by the server |
-| any table | none | v0.1 reads no table of its own and writes nothing | not applicable |
+| `pg_signal_backend` | the operator who pastes a command for another role's session | allows cancel or terminate of any non-superuser session | the server allows only the caller's own sessions and those of roles it inherits; `connection_cause_command()` gives no command for the rest and says why |
+| `connection_cause_sample(timestamptz)` | `EXECUTE` to the sampling role, with `pg_read_all_stats` | writes one sample | refused; without `pg_read_all_stats` the sample records the hidden rows as a gap |
+| `connection_cause_snapshot`, `connection_cause_history` | `SELECT, INSERT` to the sampling role; `SELECT` to readers; `DELETE` to the pruning role | the history | refused |
+| `connection_cause_prune(interval)` | `EXECUTE` and `DELETE` on both history tables to the pruning role | retention | history grows |
+| `connection_cause_at(timestamptz, interval)`, `connection_cause_trend(interval)` | `EXECUTE` and `SELECT` on both history tables to readers | Review | refused |
+| `connection_cause_notify()`, `connection_cause_notify_resolved()`, `connection_cause_rung(bigint, integer)` | `EXECUTE` to the alerting role, with `SELECT` on both history tables and `SELECT, INSERT, UPDATE, DELETE` on `connection_cause_alert` | Detect | refused |
 
 The functions run with the caller's rights, never `SECURITY DEFINER`, and `EXECUTE` is revoked from
-`PUBLIC`. v0.1 writes no table, has no history or alert table, and needs no write grant.
+`PUBLIC`. The three tables are closed to `PUBLIC`: they name roles, databases and applications, the state of their sessions (which the server
+otherwise shows only to `pg_read_all_stats`) and when they were connected, so grant `SELECT` only to the
+roles that may see that.
 
 ## Uninstall
 
@@ -67,7 +73,7 @@ The functions run with the caller's rights, never `SECURITY DEFINER`, and `EXECU
 DROP EXTENSION pg_connection_cause;
 ```
 
-There is no history to lose. `make check-uninstall` proves a clean drop.
+The history and alert tables are dropped with the extension. `make check-uninstall` proves a clean drop.
 
 ## What it never does
 

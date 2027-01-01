@@ -1,6 +1,6 @@
---- a/pg_connection_cause--0.1.0.sql
-+++ b/pg_connection_cause--0.1.0.sql
-@@ -823,7 +823,7 @@
+--- a/pg_connection_cause--0.2.0.sql
++++ b/pg_connection_cause--0.2.0.sql
+@@ -910,7 +910,7 @@
  
    IF a.state = 'active' THEN
      RETURN QUERY SELECT p_pid, 'cancel'::text,

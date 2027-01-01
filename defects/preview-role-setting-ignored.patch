@@ -1,6 +1,6 @@
---- a/pg_connection_cause--0.1.0.sql
-+++ b/pg_connection_cause--0.1.0.sql
-@@ -1046,7 +1046,7 @@
+--- a/pg_connection_cause--0.2.0.sql
++++ b/pg_connection_cause--0.2.0.sql
+@@ -1066,7 +1066,7 @@
         (SELECT max(s.idle_for) FROM sessions s
           WHERE s.role_name = g.role_name AND s.database_name = g.database_name
             AND s.application_name = g.application_name AND s.state = g.state),

@@ -1,5 +1,5 @@
 # pg_connection_cause extension
-comment = 'Who is using all the connections'
-default_version = '0.1.0'
+comment = 'Who is using all the connections?'
+default_version = '0.2.0'
 relocatable = false
 trusted = false

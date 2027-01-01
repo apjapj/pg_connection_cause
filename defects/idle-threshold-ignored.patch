@@ -1,6 +1,6 @@
---- a/pg_connection_cause--0.1.0.sql
-+++ b/pg_connection_cause--0.1.0.sql
-@@ -835,7 +835,7 @@
+--- a/pg_connection_cause--0.2.0.sql
++++ b/pg_connection_cause--0.2.0.sql
+@@ -922,7 +922,7 @@
    IF a.state = 'idle' THEN
      v_age := clock_timestamp() - coalesce(a.state_change, a.backend_start);
      v_basis := 'state';

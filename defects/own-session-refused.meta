@@ -1,0 +1,6 @@
+id=own-session-refused
+class=contract
+found=2026-12-31 0.2.0 build
+fixed=0.2.0
+test=test/04_command.sql
+detail=A role gets the command for its own session without pg_signal_backend, as the server allows.

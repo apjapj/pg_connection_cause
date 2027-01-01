@@ -1,6 +1,6 @@
---- a/pg_connection_cause--0.1.0.sql
-+++ b/pg_connection_cause--0.1.0.sql
-@@ -659,8 +659,8 @@
+--- a/pg_connection_cause--0.2.0.sql
++++ b/pg_connection_cause--0.2.0.sql
+@@ -688,8 +688,8 @@
                CASE WHEN r.root_pid = 0
                     THEN format(''a prepared transaction blocks %%s session%%s; it holds no connection, see pg_prepared_xacts'',
                                 r.blocked_sessions, CASE WHEN r.blocked_sessions = 1 THEN '''' ELSE ''s'' END)

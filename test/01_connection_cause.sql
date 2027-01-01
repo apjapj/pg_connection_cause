@@ -55,6 +55,9 @@ BEGIN
                      AND state = 'active'
               );
         PERFORM pg_sleep(0.1);
+        -- pg_stat_activity is read once per transaction and this block is one transaction:
+        -- without a fresh snapshot the loop keeps seeing the session as it was at the first look.
+        PERFORM pg_stat_clear_snapshot();
     END LOOP;
 
     IF dblink_is_busy('cc_active') <> 1 OR NOT EXISTS (
@@ -272,20 +275,22 @@ DROP TABLE IF EXISTS pg_temp.cc_hidden_counts;
 
 
 -- Moved from 00_install.sql at template adoption on 2026-10-26: the stage-specific object list.
-SELECT is((SELECT extversion FROM pg_extension WHERE extname = 'pg_connection_cause'), '0.1.0', 'the extension reports version 0.1.0');
+SELECT is((SELECT extversion FROM pg_extension WHERE extname = 'pg_connection_cause'), '0.2.0', 'the extension reports version 0.2.0');
 SELECT ok(to_regprocedure('public.connection_cause()') IS NOT NULL
           AND to_regprocedure('public.connection_cause_text()') IS NOT NULL
           AND to_regprocedure('public.connection_cause_sessions(name, name, text, text)') IS NOT NULL,
           'the Diagnose readers exist');
 SELECT ok(to_regprocedure('public.connection_cause_command(integer, interval, interval)') IS NOT NULL,
-          'the Act function is present in v0.1');
-SELECT ok(NOT EXISTS (SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
-                       WHERE n.nspname = 'public' AND c.relname IN ('connection_cause_history','connection_cause_alert')),
-          'no history or alert table');
-SELECT ok(NOT EXISTS (SELECT 1 FROM pg_depend d JOIN pg_proc p ON p.oid = d.objid
-                       WHERE d.refobjid = (SELECT oid FROM pg_extension WHERE extname = 'pg_connection_cause')
-                         AND (p.prosrc ~* '(^|[^a-z_])notify([^a-z_]|$)' OR p.prosrc ~* 'pg_notify')),
-          'no extension function sends a NOTIFY');
+          'the Act function is present');
+SELECT is((SELECT count(*)::int FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+                       WHERE n.nspname = 'public' AND c.relname IN ('connection_cause_snapshot', 'connection_cause_history','connection_cause_alert')),
+          3, 'the 0.2.0 snapshot, history and alert tables exist');
+SELECT is((SELECT string_agg(p.proname, ',' ORDER BY p.proname)
+             FROM pg_depend d JOIN pg_proc p ON p.oid = d.objid
+            WHERE d.refobjid = (SELECT oid FROM pg_extension WHERE extname = 'pg_connection_cause')
+              AND (p.prosrc ~* '(^|[^a-z_])notify([^a-z_]|$)' OR p.prosrc ~* 'pg_notify')),
+          'connection_cause_notify,connection_cause_notify_resolved',
+          'only the two alert functions send a NOTIFY');
 SELECT ok(NOT EXISTS (SELECT 1 FROM pg_proc p WHERE p.pronamespace = 'public'::regnamespace
                        AND p.proname IN ('connection_cause','connection_cause_text','connection_cause_sessions')
                        AND p.prosrc ~* 'pg_(cancel|terminate)_backend'),

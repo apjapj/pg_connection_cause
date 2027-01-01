@@ -1,6 +1,6 @@
---- a/pg_connection_cause--0.1.0.sql
-+++ b/pg_connection_cause--0.1.0.sql
-@@ -869,7 +869,7 @@
+--- a/pg_connection_cause--0.2.0.sql
++++ b/pg_connection_cause--0.2.0.sql
+@@ -956,7 +956,7 @@
         AND has_function_privilege(to_regprocedure(format('%I.bloat_cause_holder(interval, bigint)', v_schema)), 'EXECUTE') THEN
        BEGIN
          EXECUTE format('SELECT EXISTS (SELECT 1 FROM %I.bloat_cause_holder(interval ''0'', 1000::bigint) h

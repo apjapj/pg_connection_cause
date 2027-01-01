@@ -1,5 +1,5 @@
 EXTENSION = pg_connection_cause
-DATA      = pg_connection_cause--0.1.0.sql
+DATA      = pg_connection_cause--0.2.0.sql pg_connection_cause--0.1.0--0.2.0.sql previous/pg_connection_cause--0.1.0.sql
 PGFILEDESC = "pg_connection_cause - who is using all the connections"
 
 PG_CONFIG = pg_config

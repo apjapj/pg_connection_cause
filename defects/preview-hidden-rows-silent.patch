@@ -1,6 +1,6 @@
---- a/pg_connection_cause--0.1.0.sql
-+++ b/pg_connection_cause--0.1.0.sql
-@@ -1082,7 +1082,7 @@
+--- a/pg_connection_cause--0.2.0.sql
++++ b/pg_connection_cause--0.2.0.sql
+@@ -1102,7 +1102,7 @@
         NULL::text, 'not established'::text,
         format('%s pg_stat_activity rows are hidden from this role and are not previewed; they include background processes; grant pg_read_all_stats to see the sessions of other roles.', h.n)
    FROM hidden h

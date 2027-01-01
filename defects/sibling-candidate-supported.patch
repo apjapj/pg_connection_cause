@@ -1,6 +1,6 @@
---- a/pg_connection_cause--0.1.0.sql
-+++ b/pg_connection_cause--0.1.0.sql
-@@ -524,8 +524,7 @@
+--- a/pg_connection_cause--0.2.0.sql
++++ b/pg_connection_cause--0.2.0.sql
+@@ -554,8 +554,7 @@
    IF NOT FOUND THEN
      v_state := 'not installed';
      v_detail := 'pg_limit_runway is not installed; the basic report is complete without it';

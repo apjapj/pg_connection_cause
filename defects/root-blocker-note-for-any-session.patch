@@ -1,6 +1,6 @@
---- a/pg_connection_cause--0.1.0.sql
-+++ b/pg_connection_cause--0.1.0.sql
-@@ -851,7 +851,7 @@
+--- a/pg_connection_cause--0.2.0.sql
++++ b/pg_connection_cause--0.2.0.sql
+@@ -896,7 +896,7 @@
       AND has_function_privilege(to_regprocedure(format('%I.lock_tree_roots()', v_schema)), 'EXECUTE') THEN
      BEGIN
        EXECUTE format('SELECT r.blocked_sessions, r.longest_wait FROM %I.lock_tree_roots() r

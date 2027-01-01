@@ -1,6 +1,6 @@
---- a/pg_connection_cause--0.1.0.sql
-+++ b/pg_connection_cause--0.1.0.sql
-@@ -154,7 +154,7 @@
+--- a/pg_connection_cause--0.2.0.sql
++++ b/pg_connection_cause--0.2.0.sql
+@@ -158,7 +158,7 @@
                WHEN sv.name IS NOT NULL THEN 'server'
           END AS source,
           CASE WHEN rd.value IS NOT NULL OR ro.value IS NOT NULL OR db.value IS NOT NULL

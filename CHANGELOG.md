@@ -1,5 +1,30 @@
 # pg_connection_cause changes
 
+## 0.2.0 - 2026-12-31
+
+Detect and Review, and one fix.
+
+- Fix: `connection_cause_command()` said a role could not stop its own sessions unless it had
+  `pg_signal_backend`. It now follows the server's rule, the same on PostgreSQL 14 to 19: a
+  superuser's session needs a superuser; any other session needs the privileges of its role (the
+  caller's own sessions, or a role it inherits) or of `pg_signal_backend`. When it gives no command,
+  the detail names which of the two the caller lacks.
+- `connection_cause_sample()` records who holds the client slots: one row per role, database,
+  application and state with the session count and the oldest ages, plus the caps and the rows that
+  could not be attributed. No pid, query text, client address or credential is stored. Refused on a
+  standby.
+- `connection_cause_at(moment, max_gap)` answers "who held the slots at 03:10?" from the nearest
+  earlier sample, no further back than `max_gap` (15 minutes by default).
+- `connection_cause_trend(window)`: each holder's peak, when it was, its share of the server limit at
+  the peak and its latest count.
+- `connection_cause_prune(older_than)`, 7 days by default. Nothing schedules it.
+- Family alerts on the `connection_cause` channel: `connection_cause_notify()` sends `alerting` when
+  one holder (role, database, application) holds at least 25 percent of the server limit and at least
+  5 sessions, and escalates at 50, 75 and 90 percent; `connection_cause_notify_resolved()` sends
+  `cleared` under 12.5 percent or when the holder is gone. A sample with unattributed rows clears
+  nothing. The limit itself, its headroom and its projected date stay with `pg_limit_runway`.
+- The PGXN abstract is now the question: "Who is using all the connections?".
+
 ## 0.1.0 - 2026-12-29
 
 The first public release.

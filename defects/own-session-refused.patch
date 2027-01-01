@@ -1,0 +1,10 @@
+--- a/pg_connection_cause--0.2.0.sql
++++ b/pg_connection_cause--0.2.0.sql
+@@ -868,7 +868,6 @@
+     can_signal := is_super;
+   ELSE
+     can_signal := is_super
+-                  OR pg_catalog.pg_has_role(current_user, a.usesysid, 'USAGE')
+                   OR pg_catalog.pg_has_role(current_user, 'pg_signal_backend', 'USAGE');
+   END IF;
+ 

@@ -1,0 +1,11 @@
+--- a/pg_connection_cause--0.2.0.sql
++++ b/pg_connection_cause--0.2.0.sql
+@@ -1532,7 +1532,7 @@
+                  notified_rung, notified_value, peak_value, first_seen, last_notified)
+             VALUES ('holder piling up', v_object, v_subject, c.role_name, c.database_name,
+                     c.application_name, 1, c.rung, c.connections, c.connections, now(), now());
+-        ELSIF c.rung > a.notified_rung THEN
++        ELSIF c.connections > a.notified_value THEN
+             v_level := a.level + 1;
+             v_prev := a.level;
+             v_subject := a.subject;
